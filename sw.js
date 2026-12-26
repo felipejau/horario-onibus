@@ -1,4 +1,4 @@
-const V='jau-v19';
+const V='jau-v20';
 const ASSETS=["./", "index.html", "manifest.webmanifest", "icon.svg", "favicon.ico", "favicon-16.png", "favicon-32.png", "icon-192.png", "icon-512.png", "icon-maskable-192.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
